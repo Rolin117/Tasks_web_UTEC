@@ -29,13 +29,15 @@
         
         <header class="dashboard-header">
           <div class="header-titles">
-            <h1>Buenas tardes</h1>
+            <h1 id="saludo-usuario">Buenas tardes</h1>
             <p>Resumen de tus tareas y actividades académicas</p>
           </div>
           <div class="header-search">
-            <input type="text" placeholder="Buscar tarea..." />
+            <input type="text" id="buscar-tarea" placeholder="Buscar tarea..." />
           </div>
         </header>
+
+        <div id="servicios-alerta" class="servicios-alerta" style="display:none;"></div>
 
         <section class="metrics-grid">
           <div class="metric-card">
@@ -69,9 +71,10 @@
                 <option value="Examen">Examen</option>
               </select>
                 <input type="text" id="nueva-tarea" placeholder="Título de la entrega..." />
-                <input type="text" id="materia-tarea" placeholder="Materia" />
+                <input type="text" id="materia-tarea" list="lista-materias-datalist" placeholder="Materia" />
+                <datalist id="lista-materias-datalist"></datalist>
                 <input type="date" id="fecha-tarea" />
-                <button onclick="agregarTarea()">Agregar</button>
+                <button type="button" onclick="agregarTarea()">Agregar</button>
                 </div>
               </section>
           </div>
@@ -84,7 +87,6 @@
               <div class="bar-group"><div class="bar" data-dia="2"></div><span>M</span></div>
               <div class="bar-group"><div class="bar" data-dia="3"></div><span>M</span></div>
               <div class="bar-group"><div class="bar" data-dia="4"></div><span>J</span></div>
-              <div class="bar-group"><div class="bar" data-dia="5"></div><span>V</span></div>
               <div class="bar-group"><div class="bar" data-dia="5"></div><span>V</span></div>
               <div class="bar-group"><div class="bar" data-dia="6"></div><span>S</span></div>
               <div class="bar-group"><div class="bar" data-dia="7"></div><span>D</span></div>
@@ -114,5 +116,6 @@
     </footer>
 
     <script src="js/servicios.js"></script>
+    <script src="js/nav_session.js"></script>
   </body>
 </html>

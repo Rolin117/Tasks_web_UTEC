@@ -8,7 +8,17 @@ CREATE TABLE usuarios (
     nombre VARCHAR(100) NOT NULL,
     correo VARCHAR(150) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
+    rol ENUM('admin', 'usuario') NOT NULL DEFAULT 'usuario',
     fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Usuario administrador inicial (contraseña: Admin123*)
+INSERT INTO usuarios (nombre, correo, password, rol)
+VALUES (
+    'Administrador',
+    'admin@taskmanager.com',
+    '$2y$12$Feb7rxAicQ45XFKVkyNp1Ol6ydN4uTDFpi6wHKKfGxEZO/fngkuSS',
+    'admin'
 );
 
 -- 3. Crear tabla: materias

@@ -1,12 +1,7 @@
 <?php
-session_start();
-
-if (!isset($_SESSION['usuario_id'])) {
-    header("Location: login.php");
-    exit();
-}
-
-require 'helpers/conexion.php';
+require_once 'helpers/conexion.php';
+require_once 'helpers/auth.php';
+requerirLogin($conexion);
 
 $id_usuario = $_SESSION['usuario_id'];
 $mensaje = '';

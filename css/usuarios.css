@@ -1,0 +1,180 @@
+/* Estilos para la administración de usuarios (Admin CRUD) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 18px 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    border-left: 4px solid #3b82f6;
+}
+
+.stat-card.stat-admin {
+    border-left-color: #6366f1;
+}
+
+.stat-card.stat-user {
+    border-left-color: #10b981;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.card-full {
+    max-width: 100%;
+}
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.form-grid .form-group {
+    margin-bottom: 0;
+}
+
+.form-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.form-actions .btn-submit {
+    width: auto;
+    padding: 11px 24px;
+}
+
+.btn-cancel {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancel:hover {
+    background-color: #e5e7eb;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.toolbar h3 {
+    font-size: 1.1rem;
+    color: #1f2937;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.filter-form .form-control {
+    width: auto;
+    min-width: 180px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+}
+
+.btn-filter {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-filter:hover {
+    background-color: #2563eb;
+}
+
+.btn-reset {
+    padding: 9px 14px;
+    border-radius: 8px;
+    background-color: #f3f4f6;
+    color: #4b5563;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-reset:hover {
+    background-color: #e5e7eb;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.badge-admin {
+    background-color: #e0e7ff;
+    color: #3730a3;
+}
+
+.badge-usuario {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-self {
+    background-color: #fef3c7;
+    color: #92400e;
+    margin-left: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.text-muted {
+    color: #6b7280;
+    font-size: 0.85rem;
+}

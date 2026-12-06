@@ -2,7 +2,11 @@
 session_start();
 
 if (isset($_SESSION['usuario_id'])) {
-    header("Location: index.html");
+    if (($_SESSION['usuario_rol'] ?? 'usuario') === 'admin') {
+        header("Location: usuarios.php");
+    } else {
+        header("Location: index.html");
+    }
     exit();
 }
 
@@ -18,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Por favor, ingresa tu correo y contraseña.";
     } else {
         try {
-            $sql = "SELECT id_usuario, nombre, correo, password FROM usuarios WHERE correo = :correo LIMIT 1";
+            $sql = "SELECT id_usuario, nombre, correo, password, rol FROM usuarios WHERE correo = :correo LIMIT 1";
             $stmt = $conexion->prepare($sql);
             $stmt->execute([':correo' => $correo]);
             $user = $stmt->fetch();
@@ -26,10 +30,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($user && ($password === $user['password'] || password_verify($password, $user['password']))) {
                 session_regenerate_id(true);
 
-                $_SESSION['usuario_id'] = $user['id_usuario'];
+                $_SESSION['usuario_id'] = (int) $user['id_usuario'];
                 $_SESSION['usuario_nombre'] = $user['nombre'];
+                $_SESSION['usuario_correo'] = $user['correo'];
+                $_SESSION['usuario_rol'] = $user['rol'] ?? 'usuario';
 
-                header("Location: index.html");
+                if ($_SESSION['usuario_rol'] === 'admin') {
+                    header("Location: usuarios.php");
+                } else {
+                    header("Location: index.html");
+                }
                 exit();
             } else {
                 $error = "Correo o contraseña incorrectos.";
